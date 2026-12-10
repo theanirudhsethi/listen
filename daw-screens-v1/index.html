@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start · Untitled DAW (mock v1)</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body data-page="start" data-mode="simple"><main>
+<h1>Start a song</h1>
+<p class="muted">Mock v1: fake data, no sound. Tap around and tell us what you think.</p>
+<div class="hero"><section class="card" aria-labelledby="g">
+<h2 id="g">New song, guided</h2>
+<p class="hint">We load sounds and a basic drum beat. Nothing else: the music is yours.</p>
+<div class="field"><span class="lab">Style</span><div class="pick">
+<button type="button" data-style="Lo-fi" class="on">Lo-fi</button><button type="button" data-style="Hip-hop">Hip-hop</button>
+<button type="button" data-style="House">House</button><button type="button" data-style="Pop">Pop</button>
+<button type="button" data-style="Ambient">Ambient</button><button type="button" data-style="Rock">Rock</button></div></div>
+<div class="field"><label for="tempo">Tempo: <b id="tempov">82</b> BPM</label><input id="tempo" type="range" min="60" max="180" value="82"></div>
+<div class="field"><span class="lab">Key</span><div class="pick">
+<button type="button" data-key="A minor" class="on">A minor</button><button type="button" data-key="C major">C major</button>
+<button type="button" data-key="D minor">D minor</button><button type="button" data-key="G major">G major</button>
+<button type="button" data-key="Not sure">Not sure</button></div></div>
+<p>Your choices: <b id="sum"></b></p>
+<div class="row"><a class="btn primary" href="song.html">Start with a basic beat</a>
+<a class="btn" href="song.html">Blank project</a></div>
+<p class="hint pro-only">Pro also: sample rate 48 kHz, project folder, start from a template, import audio.</p>
+</section>
+<section class="card" aria-labelledby="r"><h2 id="r">Recent songs</h2>
+<div class="recent"><a href="song.html"><b>Rainy tram</b><span class="muted small">Lo-fi · 82 BPM · edited yesterday</span></a>
+<a href="song.html"><b>Sketch 14</b><span class="muted small">House · 124 BPM · 3 days ago</span></a>
+<a href="song.html"><b>Night shift</b><span class="muted small">Ambient · 70 BPM · last week</span></a></div></section></div>
+</main></body></html>

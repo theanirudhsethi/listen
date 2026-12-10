@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beats · Untitled DAW (mock v1)</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body data-page="beats" data-mode="simple"><main>
+<h1>Beat maker</h1>
+<div class="seg2"><a class="btn on" href="beats.html" aria-current="page">Beat grid</a><a class="btn" href="roll.html">Notes (melody)</a>
+<button id="bplay" class="primary" type="button">▶ Play</button><button id="addpat" type="button">+ New beat</button></div>
+<div class="row" style="margin-bottom:12px"><span class="muted">Beat:</span><button data-pat type="button" class="on">Main beat</button><button data-pat type="button">Fill</button></div>
+<section class="card"><p class="hint">Each row is a drum sound. Tap a square to play it at that moment. 16 squares = one bar.</p><div id="drums"></div>
+<div class="pro-only"><div class="field"><label for="swing">Swing <b id="swingv">0%</b></label><input id="swing" type="range" min="0" max="60" value="0"></div>
+<p class="hint">Pro also: per-step volume and pitch, pattern length, sample choice per row.</p></div></section>
+</main></body></html>

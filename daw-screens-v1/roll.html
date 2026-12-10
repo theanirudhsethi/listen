@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes · Untitled DAW (mock v1)</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body data-page="roll" data-mode="simple"><main>
+<h1>Notes</h1>
+<div class="seg2"><a class="btn" href="beats.html">Beat grid</a><a class="btn on" href="roll.html" aria-current="page">Notes (melody)</a></div>
+<div class="row" style="margin-bottom:12px"><span class="muted">Note length:</span>
+<button type="button" data-len="1">Short</button><button type="button" data-len="2" class="on">Medium</button><button type="button" data-len="4">Long</button>
+<label class="muted" for="scale">Scale:</label><select id="scale"><option>A minor</option><option>C major</option><option>D minor</option></select></div>
+<p class="hint">Tap an empty square to place a note, tap a note to remove it. Tinted rows are in the scale. Tap a bar below to change how hard a note is played.</p>
+<div class="roll-wrap"><div class="roll" id="roll"></div><div class="vel" id="vel"></div></div>
+<p class="hint pro-only">Pro also: slide, pan, quantize strength, ghost notes of other parts, controller lanes.</p>
+</main></body></html>
