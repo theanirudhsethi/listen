@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Flips of your hook, round 3: keeping its shape</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#fafaf8,#151517);--fg:light-dark(#1d1d1f,#ececee);--mute:light-dark(#5f5f64,#a3a3a9);--line:light-dark(#e3e3df,#2c2c30);--acc:#2f6fdb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 80px}h1{font-size:22px;margin:0 0 6px}.note{color:var(--mute);font-size:14px;white-space:pre-line}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.card b{display:block;margin-bottom:4px}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}.row span{width:64px;font-weight:600;overflow-wrap:anywhere}audio{flex:1;height:38px;min-width:0}
+.rate{display:flex;gap:6px;margin:2px 0 8px 72px}.rate button,.pick button{flex:1;min-height:40px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:15px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.pick button{min-width:64px}.pick small{width:100%;color:var(--mute)}
+.rate button.on,.pick button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px;font:inherit}
+#send{width:100%;padding:14px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:17px;margin-top:14px}
+#copy{width:100%;padding:14px;border-radius:12px;font-size:17px;margin-top:14px;background:transparent;color:var(--acc);border:1px solid var(--acc)}#done{text-align:center;min-height:1.4em}
+a{color:var(--acc)}
+</style></head><body><main>
+<h1 id="h"></h1>
+<p class="note" id="intro"></p>
+<div id="list"></div>
+<textarea id="free" placeholder="Optional: anything you noticed"></textarea>
+<button id="send">Send my answers to Max</button>
+<button id="copy">Or copy them</button><p id="done"></p>
+<p class="note"><a href="../">All listening tests</a></p>
+</main><script>
+const D={"title": "Flips of your hook, round 3: keeping its shape", "intro": "Last time you liked only one flip, the one that kept your hook's up-and-down shape. These new flips all keep that shape and change the notes. Same plain synth over a soft pad, so judge only the notes. Your original is mixed in blind.", "free": true, "issue": "https://github.com/theanirudhsethi/fl-copilot/issues/new", "qs": [{"label": "Melodies: how good is each as a hook for this drop? (1 = bad, 5 = I would use it)", "ask": "rate", "clips": [{"name": "Melody A", "src": "clips/q01_1.mp3"}, {"name": "Melody B", "src": "clips/q01_2.mp3"}, {"name": "Melody C", "src": "clips/q01_3.mp3"}, {"name": "Melody D", "src": "clips/q01_4.mp3"}, {"name": "Melody E", "src": "clips/q01_5.mp3"}, {"name": "Melody F", "src": "clips/q01_6.mp3"}, {"name": "Melody G", "src": "clips/q01_7.mp3"}], "rate": ["1", "2", "3", "4", "5"], "pick": ["Melody A", "Melody B", "Melody C", "Melody D", "Melody E", "Melody F", "Melody G"]}, {"label": "Which melody is your favourite?", "ask": "pick", "clips": [{"name": "Melody A", "src": "clips/q02_1.mp3"}, {"name": "Melody B", "src": "clips/q02_2.mp3"}, {"name": "Melody C", "src": "clips/q02_3.mp3"}, {"name": "Melody D", "src": "clips/q02_4.mp3"}, {"name": "Melody E", "src": "clips/q02_5.mp3"}, {"name": "Melody F", "src": "clips/q02_6.mp3"}, {"name": "Melody G", "src": "clips/q02_7.mp3"}], "rate": ["1", "2", "3", "4", "5"], "pick": ["Melody A", "Melody B", "Melody C", "Melody D", "Melody E", "Melody F", "Melody G"]}]};
+const KEY="listen:"+D.title;
+let ans={},notes="";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");ans=s.ans||{};notes=s.notes||"";}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ans:ans,notes:notes}));}catch(e){}}
+document.getElementById("h").textContent=D.title;
+document.getElementById("intro").textContent=D.intro;
+const free=document.getElementById("free");
+if(!D.free)free.style.display="none";
+free.value=notes;free.oninput=()=>{notes=free.value;save();};
+function choose(box,btn,key,val){ans[key]=val;save();box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===btn));}
+const list=document.getElementById("list");
+D.qs.forEach((q,qi)=>{
+  const card=document.createElement("div");card.className="card";
+  const t=document.createElement("b");t.textContent=(qi+1)+". "+q.label;card.appendChild(t);
+  q.clips.forEach((c,ci)=>{
+    const row=document.createElement("div");row.className="row";
+    const nm=document.createElement("span");nm.textContent=c.name;row.appendChild(nm);
+    const au=document.createElement("audio");au.controls=true;au.preload="none";au.src=c.src;row.appendChild(au);
+    card.appendChild(row);
+    if(q.ask!=="pick"){
+      const box=document.createElement("div");box.className="rate";
+      const key=qi+"r"+(ci+1);
+      q.rate.forEach(v=>{const b=document.createElement("button");b.textContent=v;b.dataset.v=v;
+        if(ans[key]===v)b.classList.add("on");
+        b.onclick=()=>choose(box,b,key,v);box.appendChild(b);});
+      card.appendChild(box);
+    }
+  });
+  if(q.ask!=="rate"){
+    const box=document.createElement("div");box.className="pick";
+    const key=qi+"p";
+    const lab=document.createElement("small");lab.textContent="Pick one";box.appendChild(lab);
+    q.pick.forEach(v=>{const b=document.createElement("button");b.textContent=v;b.dataset.v=v;
+      if(ans[key]===v)b.classList.add("on");
+      b.onclick=()=>choose(box,b,key,v);box.appendChild(b);});
+    card.appendChild(box);
+  }
+  list.appendChild(card);
+});
+function answerText(){
+  const L=[D.title+", my answers:"];
+  D.qs.forEach((q,qi)=>{
+    const parts=[];
+    if(q.ask!=="pick")q.clips.forEach((c,ci)=>parts.push(c.name+"="+(ans[qi+"r"+(ci+1)]||"-")));
+    if(q.ask!=="rate")parts.push("pick="+(ans[qi+"p"]||"-"));
+    L.push((qi+1)+" "+parts.join(" "));
+  });
+  const fr=free.value.trim();if(D.free&&fr)L.push("Notes: "+fr);
+  return L.join("\n");
+}
+document.getElementById("send").onclick=()=>{location.href=D.issue+"?title="+encodeURIComponent("Answers: "+D.title)+"&body="+encodeURIComponent(answerText());};
+document.getElementById("copy").onclick=async()=>{const t=answerText();
+  try{await navigator.clipboard.writeText(t);document.getElementById("done").textContent="Copied. Paste it to me.";}
+  catch(e){free.style.display="";free.value=t;document.getElementById("done").textContent="Copy didn't work here: copy the text from the box above.";}};
+</script></body></html>
