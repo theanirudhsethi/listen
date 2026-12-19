@@ -23,28 +23,38 @@ ul{margin:2px 0;padding-left:20px}.awake{color:#2a9d4b}.asleep{color:var(--mute)
 <h3>Next</h3><ul><li>Recipes for more common types (picked by what the sound identifier finds most in your beats).</li></ul>
 </details>
 <h3>Team changes</h3><ul><li class="note">19 Dec 15:00 Toronto: sound-recipes awake with its own session (Anirudh&#x27;s rule: Coders work under teams; head runs no feature work, starts or merges no Coders).</li><li class="note">19 Dec 14:55 Toronto: opened bass-rebuild, sound-identifier (awake, own work in flight) and sound-recipes (asleep, head drives) from the work in flight (Brain head).</li><li class="note">19 Dec 14:30 Toronto: register made (Main, Anirudh&#x27;s feature-team decision).</li></ul>
-<h2>FL Tool</h2><p class="note">the hands inside FL and the mini PC; 4 live teams</p>
+<h2>FL Tool</h2><p class="note">the hands inside FL and the mini PC; 6 live teams</p>
 <details><summary>Automation <span class="asleep">(asleep)</span><span class="note">write and read automation, wobble (LFO) and sends in FL projects exactly, proven live</span><span class="note">Updated 19 Dec 15:00 Toronto</span></summary>
 <h3>Done</h3><ul><li>Proved on FL that send levels, mixer settings and automation can be written and read back (tested offline; live test queued).</li></ul>
-<h3>Now</h3><ul><li>Waiting for the mini PC tests: send and automation proof, and the wobble unit measurement (tonight).</li></ul>
-<h3>Next</h3><ul><li>Fill in FL&#x27;s wobble units so the 808 wobble Brain asks for can be set; tell Brain.</li><li>Tell DAW what the send and automation test found.</li></ul>
+<h3>Now</h3><ul><li>Waiting for the mini PC tests: send and automation proof.</li></ul>
+<h3>Next</h3><ul><li>Name FL&#x27;s automation curve shapes from the test that renders each one.</li><li>Tell DAW what the send and automation test found.</li></ul>
 </details>
 <details><summary>Beat builder <span class="awake">(awake)</span><span class="note">build Brain&#x27;s plans into a real FL project that sounds like his beat (parts, sounds, held 808 notes), for each rebuild take</span><span class="note">Updated 19 Dec 15:00 Toronto</span></summary>
 <h3>Done</h3><ul><li>Built take 10 of his bass rebuild: 11 parts made and rendered; the same 3 things as last time are not possible yet (808 wobble, the 808&#x27;s own hold shape, the guitar sound).</li><li>Made a way to give our 808 sample a &quot;loop&quot;, so a long note can hold its level instead of fading.</li><li>Checked that Brain&#x27;s two saved synth sounds load and play at the right pitch.</li></ul>
 <h3>Now</h3><ul><li>Testing on the mini PC whether FL holds a long 808 note with the loop (his flat-holding notes fade too fast in ours).</li><li>A helper is wiring the loop into the builder, switched off until that test passes, and only for the notes Brain marks.</li></ul>
-<h3>Next</h3><ul><li>If the loop holds: switch it on and rebuild so Brain can check the flat-holding notes.</li><li>Build each new take Brain sends.</li></ul>
+<h3>Next</h3><ul><li>When tonight&#x27;s tests land: set the 808 drive and wobble settings they find, then tell Brain.</li><li>If the loop holds: switch it on and rebuild so Brain can check the flat-holding notes.</li><li>Build each new take Brain sends.</li></ul>
+</details>
+<details><summary>Limiter proof <span class="asleep">(asleep)</span><span class="note">prove how FL&#x27;s own limiter stores its settings and how it times its compression, for DAW to copy</span><span class="note">Updated 19 Dec 15:05 Toronto</span></summary>
+<h3>Done</h3><ul><li>Made a test that saves FL&#x27;s limiter at known settings and renders its timing.</li></ul>
+<h3>Now</h3><ul><li>Waiting for those two tests on the mini PC.</li></ul>
+<h3>Next</h3><ul><li>Send DAW what the tests found.</li></ul>
 </details>
 <details><summary>Mini PC and runner <span class="asleep">(asleep)</span><span class="note">the mini PC runs every team&#x27;s tests reliably, fast and with enough disk</span><span class="note">Updated 19 Dec 15:00 Toronto</span></summary>
 <h3>Done</h3><ul><li>The mini PC can now move finished test files to the big external drive without waiting behind FL tests.</li></ul>
 <h3>Now</h3><ul><li>Waiting for a test that moves finished files to the external drive.</li></ul>
 <h3>Next</h3><ul><li>Record what was moved, so later moves know where things are.</li></ul>
 </details>
+<details><summary>Render and export <span class="asleep">(asleep)</span><span class="note">renders from FL line up to the sample and use the export settings we choose, proven live</span><span class="note">Updated 19 Dec 15:05 Toronto</span></summary>
+<h3>Done</h3><ul><li>Made tests that measure how late each track comes out in a render, and what each saved export setting does.</li></ul>
+<h3>Now</h3><ul><li>Waiting for both tests on the mini PC (the export one runs tonight).</li></ul>
+<h3>Next</h3><ul><li>Fill in the measured delays and export settings, then use them when the product renders a song.</li></ul>
+</details>
 <details><summary>Sidechain <span class="asleep">(asleep)</span><span class="note">read and set which track ducks which (sidechain input) in FL projects, proven live</span><span class="note">Updated 19 Dec 15:00 Toronto</span></summary>
 <h3>Done</h3><ul><li>Made a test that finds where FL stores a sidechain link, by saving copies with and without it.</li></ul>
 <h3>Now</h3><ul><li>Waiting for that test on the mini PC.</li></ul>
 <h3>Next</h3><ul><li>If one stored spot is clear: mark it proven so the product can set sidechains.</li></ul>
 </details>
-<h3>Team changes</h3><ul><li class="note">19 Dec 15:00 Toronto: opened Beat builder, Automation, Sidechain, Mini PC and runner from the work in flight (head). Only Beat builder has ongoing work, so only it gets a session.</li><li class="note">19 Dec 14:30 Toronto: register made (Main, Anirudh&#x27;s feature-team decision).</li></ul>
+<h3>Team changes</h3><ul><li class="note">19 Dec 15:05 Toronto: opened Render and export (latency, export settings) and Limiter proof (DAW&#x27;s limiter ask); drive route and wobble units moved to Beat builder (they live in its held_sound.py). Head keeps no feature work; teams start and merge their own helpers (Anirudh via Main).</li><li class="note">19 Dec 15:00 Toronto: opened Beat builder, Automation, Sidechain, Mini PC and runner from the work in flight (head). Only Beat builder has ongoing work, so only it gets a session.</li><li class="note">19 Dec 14:30 Toronto: register made (Main, Anirudh&#x27;s feature-team decision).</li></ul>
 <h2>DAW</h2><p class="note">our own music program; 5 live teams</p>
 <details><summary>FL import <span class="asleep">(asleep)</span><span class="note">Anirudh&#x27;s FL projects open in our DAW and sound the same.</span><span class="note">Updated 19 Dec 14:55 Toronto</span></summary>
 <h3>Done</h3><ul><li>Send levels and effect mix amounts are now read from FL projects, but the exact values are still guesses.</li><li>Fruity Limiter settings are read, using FL&#x27;s own knob values.</li></ul>
