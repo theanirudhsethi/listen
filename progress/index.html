@@ -23,13 +23,13 @@ ul{margin:2px 0;padding-left:20px}.awake{color:#2a9d4b}.asleep{color:var(--mute)
 <h3>Next</h3><ul><li>Re-order the types by what the sound identifier finds most in your beats.</li><li>Check the new presets live in FL once built.</li></ul>
 </details>
 <h3>Team changes</h3><ul><li class="note">19 Dec 15:09 Toronto: all three teams moved to strongest model (opus, effort medium; Anirudh): bass-rebuild session_01QVveviXG2FGvh4njpH2o43, sound-identifier session_01QVveviXLjbXG9bCfxkFDJF, sound-recipes session_01QVvevhXshacXB4rjPuNhyv; old Sonnet team sessions archived, Coders 263/264/265 told their new parent.</li><li class="note">19 Dec 15:00 Toronto: sound-recipes awake with its own session (Anirudh&#x27;s rule: Coders work under teams; head runs no feature work, starts or merges no Coders).</li><li class="note">19 Dec 14:55 Toronto: opened bass-rebuild, sound-identifier (awake, own work in flight) and sound-recipes (asleep, head drives) from the work in flight (Brain head).</li><li class="note">19 Dec 14:30 Toronto: register made (Main, Anirudh&#x27;s feature-team decision).</li></ul>
-<h2>FL Tool</h2><p class="note">the hands inside FL and the mini PC; 7 live teams</p>
+<h2>FL Tool</h2><p class="note">the hands inside FL and the mini PC; 8 live teams</p>
 <details><summary>Automation <span class="asleep">(asleep)</span><span class="note">write and read automation, wobble (LFO) and sends in FL projects exactly, proven live</span><span class="note">Updated 19 Dec 15:00 Toronto</span></summary>
 <h3>Done</h3><ul><li>Proved on FL that send levels, mixer settings and automation can be written and read back (tested offline; live test queued).</li></ul>
 <h3>Now</h3><ul><li>Waiting for the mini PC tests: send and automation proof.</li></ul>
 <h3>Next</h3><ul><li>Name FL&#x27;s automation curve shapes from the test that renders each one.</li><li>Tell DAW what the send and automation test found.</li></ul>
 </details>
-<details><summary>Beat builder <span class="asleep">(handed over (replaced again: team sessions at medium effort))</span><span class="note">build Brain&#x27;s plans into a real FL project that sounds like his beat (parts, sounds, held 808 notes), for each rebuild take</span><span class="note">Updated 19 Dec 15:30 Toronto</span></summary>
+<details><summary>Beat builder <span class="awake">(awake)</span><span class="note">build Brain&#x27;s plans into a real FL project that sounds like his beat (parts, sounds, held 808 notes), for each rebuild take</span><span class="note">Updated 19 Dec 15:30 Toronto</span></summary>
 <h3>Done</h3><ul><li>Built take 10 of his bass rebuild: 11 parts made and rendered; the same 3 things as last time are not possible yet (808 wobble, the 808&#x27;s own hold shape, the guitar sound).</li><li>Made a way to give our 808 sample a &quot;loop&quot;, so a long note can hold its level instead of fading.</li><li>Checked that Brain&#x27;s two saved synth sounds load and play at the right pitch.</li></ul>
 <h3>Now</h3><ul><li>Testing on the mini PC whether FL holds a long 808 note with the loop (his flat-holding notes fade too fast in ours).</li><li>A helper is wiring the loop into the builder, switched off until that test passes, and only for the notes Brain marks.</li></ul>
 <h3>Next</h3><ul><li>When tonight&#x27;s tests land: set the 808 drive and wobble settings they find, then tell Brain.</li><li>If the loop holds: switch it on and rebuild so Brain can check the flat-holding notes.</li><li>Build each new take Brain sends.</li></ul>
@@ -49,6 +49,11 @@ ul{margin:2px 0;padding-left:20px}.awake{color:#2a9d4b}.asleep{color:var(--mute)
 <h3>Now</h3><ul><li>The test on FL failed: FL put the moved effects back where they were. Finding out why.</li></ul>
 <h3>Next</h3><ul><li>Fix it and test again on the mini PC.</li></ul>
 </details>
+<details><summary>Preset renders <span class="awake">(awake)</span><span class="note">render one note from every stock synth preset FL can load, labelled by its bank folder, for Brain&#x27;s sound identifier</span><span class="note">Updated 19 Dec 15:20 Toronto</span></summary>
+<h3>Done</h3><ul><li>(new team)</li></ul>
+<h3>Now</h3><ul><li>Planning how to play and save one note from each built-in synth sound (Vital, Sytrus, 3x Osc, FLEX), so Brain can learn what a bass, lead or pad sounds like.</li></ul>
+<h3>Next</h3><ul><li>Build it with a helper, then run it on the mini PC overnight.</li></ul>
+</details>
 <details><summary>Render and export <span class="asleep">(asleep)</span><span class="note">renders from FL line up to the sample and use the export settings we choose, proven live</span><span class="note">Updated 19 Dec 15:05 Toronto</span></summary>
 <h3>Done</h3><ul><li>Made tests that measure how late each track comes out in a render, and what each saved export setting does.</li></ul>
 <h3>Now</h3><ul><li>Waiting for both tests on the mini PC (the export one runs tonight).</li></ul>
@@ -59,14 +64,14 @@ ul{margin:2px 0;padding-left:20px}.awake{color:#2a9d4b}.asleep{color:var(--mute)
 <h3>Now</h3><ul><li>Waiting for that test on the mini PC.</li></ul>
 <h3>Next</h3><ul><li>If one stored spot is clear: mark it proven so the product can set sidechains.</li></ul>
 </details>
-<h3>Team changes</h3><ul><li class="note">19 Dec 15:15 Toronto: Beat builder replaced again at medium effort (Anirudh via Main): session_01QVvevi2HFLjZKTgtsvTMDE. Opened Mixer effects (RUN-779-fl slot move failed live; needs a fix brief now).</li><li class="note">19 Dec 15:10 Toronto: teams on the strongest model (Anirudh via Main); Beat builder moved to opus session session_01QVvevi2HFLjZKTgtsvTMDE, old Sonnet session archived.</li><li class="note">19 Dec 15:05 Toronto: opened Render and export (latency, export settings) and Limiter proof (DAW&#x27;s limiter ask); drive route and wobble units moved to Beat builder (they live in its held_sound.py). Head keeps no feature work; teams start and merge their own helpers (Anirudh via Main).</li><li class="note">19 Dec 15:00 Toronto: opened Beat builder, Automation, Sidechain, Mini PC and runner from the work in flight (head). Only Beat builder has ongoing work, so only it gets a session.</li><li class="note">19 Dec 14:30 Toronto: register made (Main, Anirudh&#x27;s feature-team decision).</li></ul>
+<h3>Team changes</h3><ul><li class="note">19 Dec 15:20 Toronto: opened Preset renders (Brain Sound identifier request: one note per stock synth preset). Low priority.</li><li class="note">19 Dec 15:15 Toronto: Beat builder replaced again at medium effort (Anirudh via Main): session_01QVvevi2HFLjZKTgtsvTMDE. Opened Mixer effects (RUN-779-fl slot move failed live; needs a fix brief now).</li><li class="note">19 Dec 15:10 Toronto: teams on the strongest model (Anirudh via Main); Beat builder moved to opus session session_01QVvevi2HFLjZKTgtsvTMDE, old Sonnet session archived.</li><li class="note">19 Dec 15:05 Toronto: opened Render and export (latency, export settings) and Limiter proof (DAW&#x27;s limiter ask); drive route and wobble units moved to Beat builder (they live in its held_sound.py). Head keeps no feature work; teams start and merge their own helpers (Anirudh via Main).</li><li class="note">19 Dec 15:00 Toronto: opened Beat builder, Automation, Sidechain, Mini PC and runner from the work in flight (head). Only Beat builder has ongoing work, so only it gets a session.</li><li class="note">19 Dec 14:30 Toronto: register made (Main, Anirudh&#x27;s feature-team decision).</li></ul>
 <h2>DAW</h2><p class="note">our own music program; 5 live teams</p>
 <details><summary>FL import <span class="asleep">(asleep)</span><span class="note">Anirudh&#x27;s FL projects open in our DAW and sound the same.</span><span class="note">Updated 19 Dec 14:55 Toronto</span></summary>
 <h3>Done</h3><ul><li>Send levels and effect mix amounts are now read from FL projects, but the exact values are still guesses.</li><li>Fruity Limiter settings are read, using FL&#x27;s own knob values.</li></ul>
 <h3>Now</h3><ul><li>Waiting for FL Tool&#x27;s test that saves a project with known send and mix values, so the guesses can be replaced with real values.</li></ul>
 <h3>Next</h3><ul><li>Replace the guessed values with measured ones.</li></ul>
 </details>
-<details><summary>Live edits <span class="awake">(awake)</span><span class="note">every change made while the song plays goes in smoothly, with no gap or restart.</span><span class="note">Updated 19 Dec 15:15 Toronto</span></summary>
+<details><summary>Live edits <span class="awake">(awake)</span><span class="note">every change made while the song plays goes in smoothly, with no gap or restart.</span><span class="note">Updated 19 Dec 15:25 Toronto</span></summary>
 <h3>Done</h3><ul><li>Extra outputs of multi-output plugins can go to their own mixer tracks (adding or removing one while playing still causes a short gap).</li></ul>
 <h3>Now</h3><ul><li>A helper is checking which edits still cause a gap, and making the plugin output connections change without one.</li></ul>
 <h3>Next</h3><ul><li>Fix the next edit kinds that still cause a gap, biggest first.</li></ul>
@@ -76,7 +81,7 @@ ul{margin:2px 0;padding-left:20px}.awake{color:#2a9d4b}.asleep{color:var(--mute)
 <h3>Now</h3><ul><li>Waiting for the mini PC check that real plugins (Vital and others) keep their settings after save and reload.</li></ul>
 <h3>Next</h3><ul><li>Try a real multi-output drum sampler to check its extra outputs land on the right tracks.</li></ul>
 </details>
-<details><summary>Quality and speed <span class="awake">(awake)</span><span class="note">every feature is measured against FL&#x27;s level, and our tests and renders run fast enough to keep checking them.</span><span class="note">Updated 19 Dec 15:12 Toronto</span></summary>
+<details><summary>Quality and speed <span class="awake">(awake)</span><span class="note">every feature is measured against FL&#x27;s level, and our tests and renders run fast enough to keep checking them.</span><span class="note">Updated 19 Dec 15:20 Toronto</span></summary>
 <h3>Done</h3><ul><li>Click removal on guitar now finds about 9 in 10 quieter clicks (was about 5 in 10).</li><li>Sounds fading to near-silence no longer slow the computer down.</li></ul>
 <h3>Now</h3><ul><li>A helper is fixing a test that fails now and then, and making the full test run finish in under an hour.</li><li>A helper is measuring the newer features against FL&#x27;s quality bar.</li><li>A helper is making songs with many pitch-edited vocals load and export faster.</li></ul>
 <h3>Next</h3><ul><li>Check and add each helper&#x27;s work when it finishes.</li></ul>
